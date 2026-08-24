@@ -22,10 +22,11 @@ enum Piece {
     public static final Set<Piece> queensAndBishops = Set.of(WHITE_QUEEN, BLACK_QUEEN, WHITE_BISHOP, BLACK_BISHOP);
     public static final Set<Piece> knights = Set.of(WHITE_KNIGHT, BLACK_KNIGHT);
     public static final Set<Piece> kings = Set.of(WHITE_KING, BLACK_KING);
+    public static final Set<Piece> promotionTargets = Set.of(WHITE_QUEEN, BLACK_QUEEN, WHITE_ROOK, BLACK_ROOK, WHITE_BISHOP, BLACK_BISHOP, WHITE_KNIGHT, BLACK_KNIGHT);
 
-    private static final Set<Piece> whitePices = Set.of(WHITE_PAWN, WHITE_ROOK, WHITE_KNIGHT, WHITE_BISHOP, WHITE_QUEEN, WHITE_KING);
+    private static final Set<Piece> whitePieces = Set.of(WHITE_PAWN, WHITE_ROOK, WHITE_KNIGHT, WHITE_BISHOP, WHITE_QUEEN, WHITE_KING);
     public boolean colour() {
-        return whitePices.contains(this);
+        return whitePieces.contains(this);
     }
 
     private static final Map<Piece, String> shortFormMap= Map.ofEntries(

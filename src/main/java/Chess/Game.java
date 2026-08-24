@@ -5,20 +5,16 @@ import java.io.Console;
 import java.io.IOException;
 import java.util.List;
 
-import static Chess.Piece.*;
-
 public class Game {
 
     // Array based representation of the board
-    Piece[] board = new Piece[64];
-    Position position = new Position(board,true,0);
+    Position position;
 
     private final BufferedReader reader;
 
-    Game(BufferedReader reader) {
+    Game(BufferedReader reader, Position position) {
         this.reader = reader;
-
-        initialiseBoard();
+        this.position = position;
     }
 
     public void runGame() {
@@ -28,37 +24,6 @@ public class Game {
         }
     }
 
-    private void initialiseBoard() {
-//         a b c d e f g h
-//      1 |R|N|B|Q|K|B|N|R|
-//      2 |P|P|P|P|P|P|P|P|
-//      3 | | | | | | | | |
-//      4 | | | | | | | | |
-//      5 | | | | | | | | |
-//      6 | | | | | | | | |
-//      7 |p|p|p|p|p|p|p|p|
-//      8 |r|n|b|q|k|b|n|r|
-
-        for (int i=8; i<16; i++) {
-            board[i] = WHITE_PAWN;
-            board[i + 40] = BLACK_PAWN;
-        }
-
-        board[0] = board[7] = WHITE_ROOK;
-        board[56] = board[63] = BLACK_ROOK;
-
-        board[1] = board[6] = WHITE_KNIGHT;
-        board[57] = board[62] = BLACK_KNIGHT;
-
-        board[2] = board[5] = WHITE_BISHOP;
-        board[58] = board[61] = BLACK_BISHOP;
-
-        board[3] = WHITE_QUEEN;
-        board[59] = BLACK_QUEEN;
-
-        board[4] = WHITE_KING;
-        board[60] = BLACK_KING;
-    }
 
     private void renderBoard() {
         IO.println("   a b c d e f g h");
@@ -89,9 +54,7 @@ public class Game {
             return null;
         }
 
-        applyMove(move);
-
-        return nextPosition();
+        return applyMove(move);
     }
 
     private PositionState getPositionAnalysis() {
@@ -131,8 +94,13 @@ public class Game {
         IO.println("What's your move?\n" +
                 legalMoveStrings.stream().sorted().toList());
         while (true) {
-            String input = reader.readLine()
-                    .strip()
+            String input = reader.readLine();
+
+            if( input == null) {
+                throw new IOException("Error reading Input");
+            }
+
+            input = input.strip()
                     .toLowerCase();
 
             int index = legalMoveStrings.indexOf(input);
@@ -144,17 +112,21 @@ public class Game {
         }
     }
 
-    private void applyMove(Move move) {
+    private Position applyMove(Move move) {
+        var board = position.board();
+        if (move.promotion() instanceof Piece piece) {
+            board[move.fromSquare()] = piece; // apply promotion;
+        }
         board[ move.toSquare()] = board[move.fromSquare()];
         board[ move.fromSquare()] = null;
-    }
 
-    private Position nextPosition() {
+        // Construct the new position based on updated board
         return new Position(
                 board,
                 !position.whiteToMove(),
-                position.MoveNumber() + 1
+                1,
+                1,
+                position.moveNumber() + 1
         );
     }
-
 }
