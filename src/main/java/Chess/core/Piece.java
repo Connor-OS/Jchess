@@ -1,22 +1,36 @@
-package Chess;
+package Chess.core;
 
+import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
-enum Piece {
-    WHITE_PAWN,
-    WHITE_ROOK,
-    WHITE_KNIGHT,
-    WHITE_BISHOP,
-    WHITE_QUEEN,
-    WHITE_KING,
+public enum Piece {
+    WHITE_PAWN("P"), WHITE_ROOK("R"), WHITE_KNIGHT("N"),
+    WHITE_BISHOP("B"), WHITE_QUEEN("Q"), WHITE_KING("K"),
 
-    BLACK_PAWN,
-    BLACK_ROOK,
-    BLACK_KNIGHT,
-    BLACK_BISHOP,
-    BLACK_QUEEN,
-    BLACK_KING;
+    BLACK_PAWN("p"), BLACK_ROOK("r"), BLACK_KNIGHT("n"),
+    BLACK_BISHOP("b"), BLACK_QUEEN("q"), BLACK_KING("k");
+
+    private final String symbol;
+
+    Piece(String symbol) { this.symbol = symbol; }
+
+    public String getSymbol() { return symbol; }
+
+    private static final Map<String, Piece> FROM_SYMBOL = new HashMap<>();
+    static {
+        for (Piece p : values()) {
+            FROM_SYMBOL.put(p.symbol, p);
+        }
+    }
+
+    public static Piece fromSymbol(String symbol) {
+        return FROM_SYMBOL.get(symbol);
+    }
+
+    public static Piece fromSymbol(char symbol) {
+        return FROM_SYMBOL.get(String.valueOf(symbol));
+    }
 
     public static final Set<Piece> queensAndRooks = Set.of(WHITE_QUEEN, BLACK_QUEEN, WHITE_ROOK, BLACK_ROOK);
     public static final Set<Piece> queensAndBishops = Set.of(WHITE_QUEEN, BLACK_QUEEN, WHITE_BISHOP, BLACK_BISHOP);
@@ -29,23 +43,6 @@ enum Piece {
         return whitePieces.contains(this);
     }
 
-    private static final Map<Piece, String> shortFormMap= Map.ofEntries(
-            Map.entry(WHITE_PAWN, "P"),
-            Map.entry(WHITE_ROOK, "R"),
-            Map.entry(WHITE_KNIGHT, "N"),
-            Map.entry(WHITE_BISHOP, "B"),
-            Map.entry(WHITE_QUEEN, "Q"),
-            Map.entry(WHITE_KING, "K"),
-            Map.entry(BLACK_PAWN, "p"),
-            Map.entry(BLACK_ROOK, "r"),
-            Map.entry(BLACK_KNIGHT, "n"),
-            Map.entry(BLACK_BISHOP, "b"),
-            Map.entry(BLACK_QUEEN, "q"),
-            Map.entry(BLACK_KING, "k")
-    );
-    public String shortForm() {
-        return shortFormMap.get(this);
-    }
 
     public boolean isPawn() {
         return this == WHITE_PAWN || this == BLACK_PAWN;

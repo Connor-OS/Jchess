@@ -1,4 +1,8 @@
-package Chess;
+package Chess.resolver;
+
+import Chess.core.Move;
+import Chess.core.Piece;
+import Chess.core.Position;
 
 import java.util.ArrayList;
 import java.util.List;

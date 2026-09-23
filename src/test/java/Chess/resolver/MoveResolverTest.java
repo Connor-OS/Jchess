@@ -1,23 +1,22 @@
-package Chess;
+package Chess.resolver;
 
+import Chess.PositionBuilder;
+import Chess.PositionMocks;
+import Chess.core.Move;
+import Chess.core.Position;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.Arguments;
-import org.junit.jupiter.params.provider.MethodSource;
 
 import java.util.List;
-import java.util.stream.Stream;
 
-import static Chess.Piece.*;
-import static Chess.Piece.BLACK_BISHOP;
-import static Chess.Piece.BLACK_KING;
-import static Chess.Piece.BLACK_KNIGHT;
-import static Chess.Piece.BLACK_QUEEN;
-import static Chess.Piece.BLACK_ROOK;
-import static Chess.Piece.WHITE_BISHOP;
-import static Chess.Piece.WHITE_KING;
-import static Chess.Piece.WHITE_KNIGHT;
-import static Chess.Piece.WHITE_QUEEN;
+import static Chess.core.Piece.*;
+import static Chess.core.Piece.BLACK_BISHOP;
+import static Chess.core.Piece.BLACK_KING;
+import static Chess.core.Piece.BLACK_KNIGHT;
+import static Chess.core.Piece.BLACK_QUEEN;
+import static Chess.core.Piece.BLACK_ROOK;
+import static Chess.core.Piece.WHITE_BISHOP;
+import static Chess.core.Piece.WHITE_KING;
+import static Chess.core.Piece.WHITE_KNIGHT;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;

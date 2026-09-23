@@ -1,18 +1,19 @@
-package Chess;
+package Chess.core;
 
 public record Position(
         Piece[] board,
         boolean whiteToMove,
         int castlingRights,  // bitmask: bit0=white king side, bit1=white queen side, bit2=black king side, bit3=black queen side
         int enPassantSquare,
+        int halfMoveNumber,
         int moveNumber
 ) {
 
-    static final int CASTLING_WK = 1;
-    static final int CASTLING_WQ = 2;
-    static final int CASTLING_BK = 4;
-    static final int CASTLING_BQ = 8;
-    static final int CASTLING_ALL = CASTLING_WK | CASTLING_WQ | CASTLING_BK | CASTLING_BQ;
+    public static final int CASTLING_WK = 0b0001;
+    public static final int CASTLING_WQ = 0b0010;
+    public static final int CASTLING_BK = 0b0100;
+    public static final int CASTLING_BQ = 0b1000;
+    public static final int CASTLING_ALL = CASTLING_WK | CASTLING_WQ | CASTLING_BK | CASTLING_BQ;
 
     boolean hasWhiteKingSideCastling() { return (castlingRights & CASTLING_WK) != 0; }
     boolean hasWhiteQueenSideCastling() { return (castlingRights & CASTLING_WQ) != 0; }

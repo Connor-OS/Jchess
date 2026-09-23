@@ -1,4 +1,4 @@
-package Chess;
+package Chess.core;
 
 import java.util.List;
 

@@ -1,5 +1,6 @@
-package Chess;
+package Chess.cli;
 
+import Chess.PositionMocks;
 import org.junit.jupiter.api.Test;
 
 import java.io.BufferedReader;

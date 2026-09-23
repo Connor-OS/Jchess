@@ -1,12 +1,12 @@
-package Chess;
+package Chess.core;
 
-import static Chess.Piece.*;
+import static Chess.core.Piece.*;
 
 public class PositionFactory {
     private PositionFactory() {}
 
     public static Position newGame() {
-        return new Position(initialiseBoard(), true, 0, Position.NO_SQUARE, 1);
+        return new Position(initialiseBoard(), true, 0, Position.NO_SQUARE, 0,1);
     }
 
     private static Piece[] initialiseBoard() {

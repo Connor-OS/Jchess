@@ -1,12 +1,12 @@
-package Chess;
+package Chess.utils;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
-import static Chess.Utils.*;
+import static Chess.utils.Utils.*;
 
-import static Chess.Utils.squareToUci;
+import static Chess.utils.Utils.squareToUci;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class UtilsTest {

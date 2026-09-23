@@ -1,5 +1,8 @@
-package Chess;
+package Chess.resolver;
 
+import Chess.PositionBuilder;
+import Chess.core.Move;
+import Chess.core.Position;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -7,8 +10,8 @@ import org.junit.jupiter.params.provider.MethodSource;
 import java.util.List;
 import java.util.stream.Stream;
 
-import static Chess.Piece.*;
-import static Chess.Piece.BLACK_BISHOP;
+import static Chess.core.Piece.*;
+import static Chess.core.Piece.BLACK_BISHOP;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class PawnMoveGeneratorTest {

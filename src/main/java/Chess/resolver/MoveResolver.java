@@ -1,7 +1,8 @@
-package Chess;
+package Chess.resolver;
+
+import Chess.core.*;
 
 import java.util.*;
-import java.util.function.Predicate;
 
 public class MoveResolver {
 
@@ -54,11 +55,10 @@ public class MoveResolver {
 
 
     public PositionState findLegalMoves() {
-        // Scan board, when friendly piece is found compute it's moves
+        // Scan board, when friendly piece is found compute its moves
         var board = position.board();
 
         List<Move> moves = new ArrayList<>();
-        boolean inCheck = false;
         GameStatus status = GameStatus.ACTIVE;
 
         for (int square=0; square<64; square++) {

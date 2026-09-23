@@ -1,4 +1,7 @@
-package Chess;
+package Chess.cli;
+
+import Chess.core.Position;
+import Chess.core.PositionFactory;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;

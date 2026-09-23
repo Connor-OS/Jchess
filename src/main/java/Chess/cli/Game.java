@@ -1,4 +1,10 @@
-package Chess;
+package Chess.cli;
+
+import Chess.core.Move;
+import Chess.core.Piece;
+import Chess.core.Position;
+import Chess.core.PositionState;
+import Chess.resolver.MoveResolver;
 
 import java.io.BufferedReader;
 import java.io.Console;
@@ -30,7 +36,7 @@ public class Game {
         for (int i=0; i<64; i++) {
             if ((i)%8 == 0) IO.print((i/8)+1 + " ");
             if (position.board()[i]  instanceof Piece p )
-                IO.print("|" + p.shortForm());
+                IO.print("|" + p.getSymbol());
             else {
                 IO.print("| ");
             }
@@ -124,8 +130,9 @@ public class Game {
         return new Position(
                 board,
                 !position.whiteToMove(),
-                1,
-                1,
+                0b1111, // TODO: implement castling
+                1, // TODO: implement enpassant
+                0, // TODO implement 50 move rule
                 position.moveNumber() + 1
         );
     }
