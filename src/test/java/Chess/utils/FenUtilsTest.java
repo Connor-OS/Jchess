@@ -29,7 +29,7 @@ public class FenUtilsTest {
             ),
             Arguments.of(
                     "4k2r/8/8/8/8/8/8/R3K3 w Qk - 0 1",
-                    castlingWhiteQueenBlcakKingPosition
+                    castlingWhiteQueenBlackKingPosition
             ),
 
             Arguments.of(

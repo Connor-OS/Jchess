@@ -1,5 +1,6 @@
-package Chess.cli;
+package Chess;
 
+import Chess.cli.Game;
 import Chess.core.Position;
 import Chess.core.PositionFactory;
 

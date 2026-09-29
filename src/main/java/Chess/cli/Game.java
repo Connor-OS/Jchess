@@ -18,7 +18,7 @@ public class Game {
 
     private final BufferedReader reader;
 
-    Game(BufferedReader reader, Position position) {
+    public Game(BufferedReader reader, Position position) {
         this.reader = reader;
         this.position = position;
     }

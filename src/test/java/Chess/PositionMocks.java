@@ -107,7 +107,7 @@ public class PositionMocks {
                     .moveNumber(7)
                     .build();
 
-    public static Position castlingWhiteQueenBlcakKingPosition =
+    public static Position castlingWhiteQueenBlackKingPosition =
 //          a b c d e f g h
 //       1 |R| | | |K| | | |
 //       2 | | | | | | | | |

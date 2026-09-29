@@ -4,4 +4,4 @@
 
 `javac -d out src/main/java/Chess/*.java`
 
-`java -cp out Chess.cli.Main`
+`java -cp out Chess.Main`

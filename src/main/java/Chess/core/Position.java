@@ -15,10 +15,22 @@ public record Position(
     public static final int CASTLING_BQ = 0b1000;
     public static final int CASTLING_ALL = CASTLING_WK | CASTLING_WQ | CASTLING_BK | CASTLING_BQ;
 
-    boolean hasWhiteKingSideCastling() { return (castlingRights & CASTLING_WK) != 0; }
-    boolean hasWhiteQueenSideCastling() { return (castlingRights & CASTLING_WQ) != 0; }
-    boolean hasBlackKingSideCastling() { return (castlingRights & CASTLING_BK) != 0; }
-    boolean hasBlackQueenSideCastling() { return (castlingRights & CASTLING_BQ) != 0; }
+    public boolean hasWhiteKingSideCastling() { return (castlingRights & CASTLING_WK) != 0; }
+    public boolean hasWhiteQueenSideCastling() { return (castlingRights & CASTLING_WQ) != 0; }
+    public boolean hasBlackKingSideCastling() { return (castlingRights & CASTLING_BK) != 0; }
+    public boolean hasBlackQueenSideCastling() { return (castlingRights & CASTLING_BQ) != 0; }
+
+    public Move kingSideCastlingMove() {
+        if (whiteToMove && hasWhiteKingSideCastling()) return new Move(4,6, null);
+        if (!whiteToMove && hasBlackKingSideCastling()) return new Move(60,62, null);
+        return null;
+    }
+
+    public Move queenSideCastlingMove() {
+        if (whiteToMove && hasWhiteQueenSideCastling()) return new Move(4,2, null);
+        if (!whiteToMove && hasBlackQueenSideCastling()) return new Move(60,58, null);
+        return null;
+    }
 
     public static final int NO_SQUARE = -1;
 

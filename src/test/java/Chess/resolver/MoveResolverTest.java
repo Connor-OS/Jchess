@@ -18,8 +18,10 @@ import static Chess.core.Piece.WHITE_BISHOP;
 import static Chess.core.Piece.WHITE_KING;
 import static Chess.core.Piece.WHITE_KNIGHT;
 
+import static Chess.resolver.IsSquareAttacked.isSquareAttacked;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static Chess.resolver.MoveDefinitions.*;
 
 class MoveResolverTest {
 
@@ -93,7 +95,7 @@ class MoveResolverTest {
         var testResolver = new MoveResolver(position);
 
         for (int i=0; i<64; i++) {
-            assertFalse(testResolver.isSquareAttacked(i));
+            assertFalse(isSquareAttacked(position, i));
         }
     }
 
@@ -138,7 +140,7 @@ class MoveResolverTest {
         var testResolver = new MoveResolver(position);
 
         for (int i=0; i<63; i++) {
-            assertEquals(expected[i], testResolver.isSquareAttacked(i));
+            assertEquals(expected[i], isSquareAttacked(position, i));
         }
     }
 
@@ -175,7 +177,7 @@ class MoveResolverTest {
                         .sorted()
                         .toList());
 
-        actual = SlideMoveGenerator.generate(58, position, testResolver.bishopDirections);
+        actual = SlideMoveGenerator.generate(58, position, bishopDirections);
         assertEquals(List.of("c8d7", "c8e6", "c8f5", "c8g4", "c8h3"),
                 actual.stream()
                         .map(Move::toUci)
