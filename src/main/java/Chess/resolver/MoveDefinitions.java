@@ -12,14 +12,14 @@ public class MoveDefinitions {
             forwardLeft, -forwardLeft, forwardRight, -forwardRight};
 
     public static int[][] knightOffsets = {
-            {3, 1},
-            {3, -1},
-            {-3, 1},
-            {-3, -1},
-            {1, 3},
-            {1, -3},
-            {-1, 3},
-            {-1, -3}
+            {2, 1},
+            {2, -1},
+            {-2, 1},
+            {-2, -1},
+            {1, 2},
+            {1, -2},
+            {-1, 2},
+            {-1, -2}
     };
 
     public static int[][] kingOffsets = {
